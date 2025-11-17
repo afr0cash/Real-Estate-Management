@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="estate_lead_followup_mail_template" model="mail.template">
+        <field name="name">Estate Lead Follow-up</field>
+        <field name="model_id" ref="model_estate_lead"/>
+        <field name="subject">Checking in about ${object.listing_id.name or 'your property inquiry'}</field>
+        <field name="email_from">${object.agent_id.email or company.email or 'noreply@example.com'}</field>
+        <field name="email_to">${object.email or ''}</field>
+        <field name="body_html"><![CDATA[
+<p>Hi ${object.name},</p>
+<p>We wanted to follow up regarding your interest in ${object.listing_id.name or 'our listings'}.</p>
+<p>If you have any questions or would like to schedule a tour, reply to this email and we will be happy to help.</p>
+<p>Best regards,<br/>
+${object.agent_id.name or company.name}</p>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>
+

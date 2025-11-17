@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_estate_listing_user,access.estate.listing.user,model_estate_listing,,1,1,1,1
+access_estate_agent_user,access.estate.agent.user,model_estate_agent,,1,1,1,1
+access_estate_lead_user,access.estate.lead.user,model_estate_lead,,1,1,1,1
+access_estate_payment_user,access.estate.payment.user,model_estate_payment,,1,1,1,1
+

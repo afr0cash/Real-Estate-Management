@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="estate_management_menu" name="Real Estate" sequence="10"/>
+
+    <menuitem id="estate_listing_menu" name="Listings" parent="estate_management_menu" action="action_estate_listing" sequence="10"/>
+    <menuitem id="estate_agent_menu" name="Agents" parent="estate_management_menu" action="action_estate_agent" sequence="20"/>
+    <menuitem id="estate_lead_menu" name="Leads" parent="estate_management_menu" action="action_estate_lead" sequence="30"/>
+    <menuitem id="estate_payment_menu" name="Payments" parent="estate_management_menu" action="action_estate_payment" sequence="40"/>
+</odoo>
+

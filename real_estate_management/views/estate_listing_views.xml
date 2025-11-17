@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_estate_listing_tree" model="ir.ui.view">
+        <field name="name">estate.listing.tree</field>
+        <field name="model">estate.listing</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="status == 'under_offer'" decoration-success="status == 'sold'" decoration-muted="status == 'archived'">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="property_type"/>
+                <field name="city"/>
+                <field name="price"/>
+                <field name="status"/>
+                <field name="agent_id"/>
+                <field name="availability_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_estate_listing_form" model="ir.ui.view">
+        <field name="name">estate.listing.form</field>
+        <field name="model">estate.listing</field>
+        <field name="arch" type="xml">
+            <form string="Listing">
+                <header>
+                    <button name="action_mark_listed" type="object" string="Mark Listed" states="draft"/>
+                    <button name="action_mark_under_offer" type="object" string="Under Offer" states="listed"/>
+                    <button name="action_mark_sold" type="object" string="Mark Sold" states="listed,under_offer"/>
+                    <button name="action_archive" type="object" string="Archive" class="btn-secondary"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,listed,under_offer,sold,archived"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="reference" readonly="1"/>
+                            <field name="property_type"/>
+                            <field name="status" invisible="1"/>
+                            <field name="agent_id"/>
+                        </group>
+                        <group>
+                            <field name="price"/>
+                            <field name="currency_id"/>
+                            <field name="availability_date"/>
+                            <field name="bedrooms"/>
+                            <field name="bathrooms"/>
+                            <field name="square_feet"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details">
+                            <group>
+                                <field name="description" nolabel="1"/>
+                                <separator string="Location"/>
+                                <field name="address"/>
+                                <field name="city"/>
+                                <field name="state"/>
+                                <field name="zipcode"/>
+                            </group>
+                        </page>
+                        <page string="Leads">
+                            <field name="lead_ids" context="{'default_listing_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="stage"/>
+                                    <field name="interest_level"/>
+                                    <field name="agent_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Payments">
+                            <group>
+                                <field name="total_payments" readonly="1"/>
+                                <field name="balance_due" readonly="1"/>
+                            </group>
+                            <field name="payment_ids" context="{'default_listing_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="buyer_name"/>
+                                    <field name="amount"/>
+                                    <field name="payment_date"/>
+                                    <field name="payment_method"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_estate_listing_search" model="ir.ui.view">
+        <field name="name">estate.listing.search</field>
+        <field name="model">estate.listing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="city"/>
+                <filter string="Available" name="filter_available" domain="[('status', '=', 'listed')]"/>
+                <filter string="Under Offer" name="filter_under_offer" domain="[('status', '=', 'under_offer')]"/>
+                <filter string="Sold" name="filter_sold" domain="[('status', '=', 'sold')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Agent" context="{'group_by': 'agent_id'}"/>
+                    <filter string="Status" context="{'group_by': 'status'}"/>
+                    <filter string="Property Type" context="{'group_by': 'property_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_estate_listing" model="ir.actions.act_window">
+        <field name="name">Listings</field>
+        <field name="res_model">estate.listing</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+
